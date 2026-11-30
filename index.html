@@ -107,8 +107,8 @@ a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
     <h3>VIctory-NVIDIA source (David's fork)</h3>
     <ul>
      <li>A Rust Xbox Series compatibility layer: open source, many contributors.</li>
-     <li>An earlier pattern search found no binaries, encoded scripts, persistence or credential theft.</li>
-     <li>A full read of the build scripts, download scripts and network code is in progress below.</li>
+     <li>Audited at commit 41adb551: build scripts, download scripts, workflows and network code. No persistence, credential theft or hidden downloads.</li>
+     <li>Its weak spot: it runs the game exe natively with your rights, so the game files must be your own dump. Details in the safety report.</li>
     </ul>
    </div>
   </div>
@@ -127,7 +127,7 @@ a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
    <div class="card none" id="card-dependencies">
     <span class="stamp" data-stamp>…</span>
     <h3>Extra files (DLSS etc.)</h3>
-    <p>Official NVIDIA and Microsoft files, each checked against a pinned hash.</p>
+    <p>NVIDIA DLSS (signature-checked) and Microsoft's VC++ runtime, from official sources only.</p>
    </div>
   </div>
 
