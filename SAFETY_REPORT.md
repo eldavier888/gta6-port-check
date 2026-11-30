@@ -1,7 +1,8 @@
 # Safety report: GTA VI on PC via VIctory-NVIDIA
 
-Date: 2026-11-29 (America/Toronto). Author: Cursor agent (Claude Opus 5.5), static review only.
-Nothing was run on David's PC except reading files, git, the GitHub CLI and a Windows Defender scan.
+Date: 2026-11-29 (America/Toronto), updated 2026-11-30 with the GitHub Actions verification results.
+Author: Cursor / Opus 5.5. Static review only. Nothing was run on David's PC except reading files, git, the GitHub CLI
+and a Windows Defender scan; all downloads of third-party binaries happened on GitHub's runners.
 `victory.exe` and the game were never run.
 
 ## Summary
@@ -10,9 +11,9 @@ Nothing was run on David's PC except reading files, git, the GitHub CLI and a Wi
 | --- | --- | --- |
 | Skidrow release / `AmericasLauncher.exe` | **DON'T RUN (Unverified)** | Not in any open-source repo, unsigned, can install other software. Not analysed, because no copy was provided. |
 | Fork source, commit `41adb55167fa778fcaa5dc36fa18a1fa8dacd657` | **Clean** | No malicious code. There are real design weaknesses, listed below, but nothing hidden or hostile. |
-| Upstream prebuilt `victory.exe` (v2026.11.29.05) | **Not checked** | Left for a sandboxed agent. Metadata only. |
+| Upstream prebuilt `victory.exe` (v2026.11.29.05) | **Clean** | Hash matches, Defender + ClamAV clean, same URLs/hosts as our build. Unsigned; we still use our own build. |
 | Our GitHub Actions build | **Built** | SHA-256 `BD5C867370B3DE7B3A227F48EFFF3F51E5A1C12ECAD965AA1C6D5DC291C34B19`. Static check clean, Defender clean. |
-| Dependencies (NVIDIA DLSS/Streamline, VC++ runtime) | **Unverified** | Official sources and vendor hashes recorded; not downloaded or scanned here. |
+| Dependencies (NVIDIA DLSS/Streamline, VC++ runtime, D3D12) | **Clean** | All official, validly vendor-signed, pinned hashes match, Defender + ClamAV clean (checked on GitHub runners). |
 | Game exe (`game_scarlett_master.exe`) | **No copy analysed** | **High risk if not genuine.** It runs as native code with your rights. |
 
 ## 1. Skidrow release and AmericasLauncher.exe: DON'T RUN
@@ -127,13 +128,30 @@ the default 1440p output refuses any other exe unless `VICTORY_ALLOW_MODDED=1`
   It was created 2026-08-27 with about 306k downloads, published by an established GitHub account (since 2014).
   Its crates.io checksum `ccd077a3...23ba` matches `Cargo.lock`.
 
-## 5. Upstream prebuilt victory.exe: Not checked
+## 5. Upstream prebuilt victory.exe: Clean (still use our build)
 
-- Release `v2026.11.29.05`, built from the same commit we audited (`41adb551`). `victory.exe` is 15,810,048 bytes,
-  and GitHub lists SHA-256 `80612b22a3cb76503a361caf241afd54d110c64ffc2a6e0efd9b7edb30415a3f`. It is unsigned.
-- Our build from the same source is 15,683,072 bytes with a different hash. That's expected: Rust builds aren't
-  byte-for-byte reproducible across machines and paths, so the hashes alone prove nothing either way.
-- **Not done (sandbox only):** download, imports, strings, signature, scan, comparison with our build.
+Checked on GitHub's runners in verification run
+[46354771300](https://github.com/eldavier888/gta6-port-check/actions/runs/46354771300) (2026-11-29). Results are in
+[`verification/run-46354771300/`](verification/run-46354771300/). The file was never run.
+
+| | Upstream release (v2026.11.29.05) | Our source rebuilt in the same run |
+| --- | --- | --- |
+| SHA-256 | `80612B22A3CB76503A361CAF241AFD54D110C64FFC2A6E0EFD9B7EDB30415A3F` (matches GitHub's record) | `F78DA87E…D489A` (see note) |
+| Size | 15,810,048 bytes | 15,683,072 bytes |
+| Signature | NotSigned | NotSigned |
+| Delay-loaded DLLs | `d3d12.dll` | `d3d12.dll` |
+| Embedded hosts | `api.nuget.org`, `github.com`, `raw.githubusercontent.com` | the same three |
+| Embedded URLs | identical sets | identical sets |
+| Defender (signatures 1.463.531.0) | no threats | no threats |
+| ClamAV 1.5.4 (3,628,222 signatures) | OK | OK |
+
+- **Import difference:** our build also imports `vcruntime140.dll` and six `api-ms-win-crt-*` DLLs. Upstream doesn't,
+  because it links Microsoft's C runtime statically (a build setting, not a code difference). That also explains
+  the ~127 KB size difference. Every other import DLL is the same (full lists: `imports-*.txt`).
+- **Judgement:** the differences fit the same source built with a static C runtime. No added hosts, URLs or imports.
+  It can't be proven byte-for-byte (Rust builds aren't reproducible across machines), so the guide still uses our build.
+- Note: the rebuild in this run has a different hash from our published build `BD5C8673…` because it was compiled in a
+  different folder (paths end up in the exe). The published `BD5C8673…` artifact remains the one to use.
 
 ## 6. Our build: Built
 
@@ -157,21 +175,39 @@ problem, and it doesn't affect our build.
 
 ## 7. Runtime dependencies for David's PC (RTX 4070 Ti, Windows 11)
 
-| File(s) | Needed? | Official source | Version | Published hash | Signer | Scan |
-| --- | --- | --- | --- | --- | --- | --- |
-| Streamline + DLSS: `sl.interposer.dll`, `sl.common.dll`, `sl.dlss.dll`, `sl.dlss_g.dll`, `sl.reflex.dll`, `sl.pcl.dll`, `nvngx_dlss.dll`, `nvngx_dlssg.dll` | Yes | [github.com/NVIDIA-RTX/Streamline](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16) | v2.14.16 | Zip `streamline-sdk-v2.14.16.zip` SHA-256 `32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b` (GitHub's asset digest). No per-DLL hashes published. | NVIDIA Corporation (checked by the script) | Not done |
-| Microsoft Visual C++ 2015-2022 Redistributable (x64) | Yes, if not installed | <https://aka.ms/vs/17/release/vc_redist.x64.exe> | Latest | `CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B` (in Microsoft's download URL, 2026-11-29; changes with updates) | Microsoft Corporation | Not done |
-| D3D12 Agility SDK `D3D12Core.dll` | **No** (Windows 10 only) | [nuget.org Microsoft.Direct3D.D3D12](https://www.nuget.org/packages/Microsoft.Direct3D.D3D12/1.614.1) | 1.614.1 | Package SHA-256 `9880AA91…EAFF2` and DLL `8A23D826…FE2D` (repo pins); NuGet SHA-512 `05BAA552…44B42F` | Microsoft Corporation | Not done |
-| AMD FidelityFX, MFG Unlocker | **No** (RTX 40 has DLSS frame generation) | n/a | | | | |
+**Verdict: Clean.** Every file came from its official source, carries a valid vendor signature, matched every pinned
+hash, and both Defender and ClamAV found nothing (verification run
+[46354771300](https://github.com/eldavier888/gta6-port-check/actions/runs/46354771300); nothing was executed).
+
+| File | Needed? | Source / version | SHA-256 | Signature | Defender / ClamAV |
+| --- | --- | --- | --- | --- | --- |
+| `streamline-sdk-v2.14.16.zip` | (container) | [NVIDIA-RTX/Streamline v2.14.16](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16) | `32041E51DB0CAB709A271B72A352281B690C2ABBD669A827809401A5DD23956B` (matches GitHub's digest) | n/a | clean / OK |
+| `sl.interposer.dll` | Yes | Streamline 2.14.16.0 | `B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF` | Valid, NVIDIA Corporation | clean / OK |
+| `sl.common.dll` | Yes | Streamline 2.14.16.0 | `38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75` | Valid, NVIDIA Corporation | clean / OK |
+| `sl.dlss.dll` | Yes | Streamline 2.14.16.0 | `18871EEA87C90345DA97D8109FAA81EA7D5840E8D99B51B55B0E46CFA177F84E` | Valid, NVIDIA Corporation | clean / OK |
+| `sl.dlss_g.dll` | Yes | Streamline 2.14.16.0 | `3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F` | Valid, NVIDIA Corporation | clean / OK |
+| `sl.reflex.dll` | Yes | Streamline 2.14.16.0 | `443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122` | Valid, NVIDIA Corporation | clean / OK |
+| `sl.pcl.dll` | Yes | Streamline 2.14.16.0 | `5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770` | Valid, NVIDIA Corporation | clean / OK |
+| `nvngx_dlss.dll` | Yes | DLSS 310.9.16.0 | `D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E` | Valid, NVIDIA Corporation | clean / OK |
+| `nvngx_dlssg.dll` | Yes | DLSS-G 310.9.16.0 | `8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7` | Valid, NVIDIA Corporation | clean / OK |
+| `VC_redist.x64.exe` | Yes, if not installed | <https://aka.ms/vs/17/release/vc_redist.x64.exe>, 14.44.35211.0 | `CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B` | Valid, Microsoft Corporation | clean / OK |
+| `microsoft.direct3d.d3d12.1.614.1.nupkg` | No (Windows 10 only) | nuget.org | `9880AA91602DD51DD6CF7911A2BCA7A2323513B15338573CDE014B3356EEAFF2` (matches repo pin) | n/a | clean / OK |
+| `D3D12Core.dll` | No (Windows 10 only) | 1.614.1 | `8A23D826B25B4329522FF451CB52B7F2B34D7F2913CFEB878371CE8BD765FE2D` (matches repo pin) | Valid, Microsoft Corporation | clean / OK |
+| AMD FidelityFX, MFG Unlocker | No (RTX 40 has DLSS frame generation) | not checked | | | |
+
+The NVIDIA DLLs have no hash pinned by the project or published by NVIDIA per file. The hashes above are the ones in
+NVIDIA's official v2.14.16 zip (whose own hash matches GitHub's record), so you can compare yours against them.
 
 ## 8. What could NOT be verified
 
-- **Step 4 (sandbox only):** the upstream prebuilt `victory.exe`: download, PE imports, strings, signature, scan, comparison.
-- **Step 5 (sandbox only):** `AmericasLauncher.exe` and any game exe. Nothing was uploaded, so neither was analysed.
-- **Step 6b downloads (sandbox only):** the NVIDIA DLLs and VC++ runtime weren't downloaded, signature-checked or scanned here.
-  The run guide shows how to check signatures (and optionally hashes) on your own PC.
+- **Step 5:** `AmericasLauncher.exe` and any game exe. Nothing was provided, so neither was analysed.
+- **Upstream exe, byte-for-byte:** it can only be shown consistent with the source (same URLs, hosts, imports apart
+  from the static C runtime), not identical to a build of it.
+- **Behaviour at run time:** nothing was ever executed. Scans and static checks can't rule out everything a program
+  could do when run; that's why the guide uses a separate standard account.
 - **Line-by-line reading of all ~350 Rust source files** was not done. The Rust code was searched for networking, process
   creation, DLL loading, registry, persistence and guest-execution paths, and those parts were read.
 - **Reproducibility:** our build can't be byte-compared to upstream's release, because Rust builds aren't reproducible across machines.
 - **Streamline's own internal checks** on the `sl.*`/`nvngx` plugins it loads were not reviewed.
-- **ClamAV** wasn't available locally; only Windows Defender scanned our build.
+- **ClamAV** scanned our source rebuilt in the verification run (clean), not the exact published `BD5C8673…` file;
+  that one was scanned by Windows Defender only.

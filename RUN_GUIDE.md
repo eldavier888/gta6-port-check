@@ -75,10 +75,11 @@ Most PCs with games already have it. If yours doesn't (the game says `VCRUNTIME1
    Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\VC_redist.x64.exe" | Format-List Status, SignerCertificate
    ```
 
-   It must say **Status: Valid** and **CN=Microsoft Corporation**. Optional: on 2026-11-29 Microsoft's link pointed at
-   a file whose SHA-256 is `CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B` (it's in Microsoft's own
-   download address). Microsoft updates this file now and then, so a different hash with a valid Microsoft signature
-   is fine.
+   It must say **Status: Valid** and **CN=Microsoft Corporation**. On 2026-11-29 Microsoft's link gave version
+   14.44.35211.0 with SHA-256 `CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B`, which we verified on
+   GitHub's runners (valid Microsoft signature, Defender and ClamAV clean). Check yours with
+   `(Get-FileHash "$env:USERPROFILE\Downloads\VC_redist.x64.exe").Hash`. Microsoft updates this file now and then, so
+   a different hash **with a valid Microsoft signature** is also fine.
 3. Run it and click Install.
 
 ### NVIDIA DLSS and frame generation files
@@ -98,26 +99,30 @@ Get-ChildItem "$env:LOCALAPPDATA\victory\nvidia-sdk\Streamline\bin\x64\*.dll" |
 Every line must say **Valid** and **O=NVIDIA Corporation**. If any line says something else, delete that folder
 and don't play until you've asked.
 
-Optional, stronger check: the project pins NVIDIA's files by signature only, not by hash. If you want hashes too,
-download `streamline-sdk-v2.14.16.zip` yourself from
-[NVIDIA's release page](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16), then check it:
+Then compare their hashes with the ones we verified on GitHub's runners (taken from NVIDIA's official v2.14.16
+release; all validly signed by NVIDIA, Defender and ClamAV clean). Paste this whole block into PowerShell:
 
 ```powershell
-(Get-FileHash "$env:USERPROFILE\Downloads\streamline-sdk-v2.14.16.zip" -Algorithm SHA256).Hash
-# must be 32041E51DB0CAB709A271B72A352281B690C2ABBD669A827809401A5DD23956B
-```
-
-and compare each DLL inside its `bin\x64` folder with the ones `victory.exe` saved:
-
-```powershell
-Expand-Archive "$env:USERPROFILE\Downloads\streamline-sdk-v2.14.16.zip" "$env:TEMP\sl-check" -Force
-$got = "$env:LOCALAPPDATA\victory\nvidia-sdk\Streamline\bin\x64"
-Get-ChildItem $got -Filter *.dll | ForEach-Object {
-  $ref = Get-ChildItem "$env:TEMP\sl-check" -Recurse -Filter $_.Name |
-         Where-Object { $_.FullName -match '\\bin\\x64\\' -and $_.FullName -notmatch '\\development\\' } | Select-Object -First 1
-  '{0,-20} {1}' -f $_.Name, $(if ($ref -and (Get-FileHash $ref.FullName).Hash -eq (Get-FileHash $_.FullName).Hash) { 'MATCH' } else { 'DIFFERENT - stop' })
+$want = @{
+  'sl.interposer.dll' = 'B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF'
+  'sl.common.dll'     = '38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75'
+  'sl.dlss.dll'       = '18871EEA87C90345DA97D8109FAA81EA7D5840E8D99B51B55B0E46CFA177F84E'
+  'sl.dlss_g.dll'     = '3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F'
+  'sl.reflex.dll'     = '443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122'
+  'sl.pcl.dll'        = '5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770'
+  'nvngx_dlss.dll'    = 'D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E'
+  'nvngx_dlssg.dll'   = '8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7'
+}
+$dir = "$env:LOCALAPPDATA\victory\nvidia-sdk\Streamline\bin\x64"
+foreach ($n in $want.Keys) {
+  $p = Join-Path $dir $n
+  $ok = (Test-Path $p) -and ((Get-FileHash $p -Algorithm SHA256).Hash -eq $want[$n])
+  '{0,-18} {1}' -f $n, $(if ($ok) { 'MATCH' } else { 'DIFFERENT OR MISSING - stop' })
 }
 ```
+
+All eight lines must say **MATCH**. Any other line: delete that folder and don't play until you've asked.
+(The full table of hashes is in [SAFETY_REPORT.md](SAFETY_REPORT.md), section 7.)
 
 ## 4. Game files: your own dump only
 
