@@ -1,0 +1,205 @@
+# Run guide: VIctory-NVIDIA on David's PC, the safe way
+
+For: Windows 11, Intel i9-14900K, NVIDIA RTX 4070 Ti, Samsung Odyssey G8.
+Everything here is copy-paste or click. Nothing in this guide uses the Skidrow release.
+
+> **Read this first.** VIctory runs the game's own `.exe` directly on your PC's CPU, with your account's
+> full rights and no sandbox (see [SAFETY_REPORT.md](SAFETY_REPORT.md), "Game exe risk"). That means the game
+> files are as dangerous as any program you download. **Only use your own dump of the Xbox Series build
+> v1.0.2.1 from an Xbox you own.** Game files from anywhere else can contain tampered code that runs on your PC.
+
+---
+
+## 1. Make a separate, clean Windows account (once, about 5 minutes)
+
+Do all of the playing from a second Windows account. If anything goes wrong, you delete that account and
+your main one is untouched.
+
+1. Press **Start**, type `Other users`, open **Other users**.
+2. Click **Add account** → **I don't have this person's sign-in information** → **Add a user without a Microsoft account**.
+3. Name it `Gaming`, give it a password, click **Next**.
+4. Leave it as a **Standard User**. Do not make it an administrator.
+5. Sign in to `Gaming` once. In that account:
+   - Do **not** sign in to your browser, password manager, Discord, Steam, GitHub, email, or any crypto wallet.
+   - Do **not** copy any dev tools, SSH keys, tokens or saved passwords into it.
+   - Leave **Windows Security** (Defender) on. Check: Start → `Windows Security` → **Virus & threat protection** should say "No action needed".
+
+Your main account is where you keep logins and code. The `Gaming` account only ever holds the game, `victory.exe`, and its settings.
+
+## 2. Get our victory.exe (built by GitHub, from the audited source)
+
+We don't use the upstream prebuilt `victory.exe`, and we never use anything from Skidrow.
+
+1. Sign in to github.com (in your **main** account is fine for this step) and open the build run:
+   **BUILD_RUN_URL**
+2. Scroll to **Artifacts** at the bottom and click **ARTIFACT_NAME**. A `.zip` downloads.
+3. **Save a backup copy now.** GitHub deletes artifacts after 90 days. Copy the `.zip` to a USB stick or cloud folder.
+4. Unzip it. You get `victory.exe` and `SHA256.txt`.
+5. Check it's the exact file GitHub built. Open **PowerShell** (Start → type `PowerShell` → Enter), then paste
+   this, changing the path to where you unzipped it:
+
+   ```powershell
+   (Get-FileHash "$env:USERPROFILE\Downloads\victory-build\victory.exe" -Algorithm SHA256).Hash
+   ```
+
+   It must print exactly:
+
+   ```
+   BUILD_SHA256
+   ```
+
+   If it prints anything else, **stop** and don't use that file.
+
+6. Copy `victory.exe` to a folder the `Gaming` account can read, for example `C:\Games\GTA6\` (step 4 below).
+
+## 3. Prerequisites
+
+| What | Do you need it? | How to check |
+| --- | --- | --- |
+| Windows 11 | Yes (you have it) | Start → `winver` |
+| NVIDIA driver, recent | Yes | Install only from [nvidia.com/drivers](https://www.nvidia.com/Download/index.aspx) or the NVIDIA App. |
+| Hardware-accelerated GPU scheduling | Yes, for frame generation | Start → `Graphics settings` → **Hardware-accelerated GPU scheduling: On**, then restart. |
+| 32 GB of RAM or more, game on an SSD | Recommended by the project | Start → `About your PC` → Installed RAM. |
+| Microsoft Visual C++ runtime (x64) | VC_RUNTIME_LINE | VC_RUNTIME_CHECK |
+| D3D12 Agility SDK (`D3D12Core.dll`) | **No.** Windows 10 only. | Skip it on Windows 11. |
+| AMD FidelityFX, MFG Unlocker | **No.** Not for an RTX 40. | Never turn on **MFG UNLOCKER** in the F1 menu. |
+
+### NVIDIA DLSS and frame generation files
+
+`victory.exe` asks on its first start whether to download them. Say **y**. It gets them from NVIDIA's own GitHub
+([NVIDIA-RTX/Streamline](https://github.com/NVIDIA-RTX/Streamline), release **v2.14.16**) and deletes any file
+that isn't validly signed by NVIDIA. They land in `%LOCALAPPDATA%\victory\nvidia-sdk\Streamline\bin\x64`.
+
+Double-check them afterwards (in the `Gaming` account, in PowerShell):
+
+```powershell
+Get-ChildItem "$env:LOCALAPPDATA\victory\nvidia-sdk\Streamline\bin\x64\*.dll" |
+  ForEach-Object { $s = Get-AuthenticodeSignature $_.FullName
+    '{0,-20} {1,-6} {2}' -f $_.Name, $s.Status, $s.SignerCertificate.Subject }
+```
+
+Every line must say **Valid** and **O=NVIDIA Corporation**. If any line says something else, delete that folder
+and don't play until you've asked.
+
+Optional, stronger check: the project pins NVIDIA's files by signature only, not by hash. If you want hashes too,
+download `streamline-sdk-v2.14.16.zip` yourself from
+[NVIDIA's release page](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16), then check it:
+
+```powershell
+(Get-FileHash "$env:USERPROFILE\Downloads\streamline-sdk-v2.14.16.zip" -Algorithm SHA256).Hash
+# must be 32041E51DB0CAB709A271B72A352281B690C2ABBD669A827809401A5DD23956B
+```
+
+and compare each DLL inside its `bin\x64` folder with the ones `victory.exe` saved:
+
+```powershell
+Expand-Archive "$env:USERPROFILE\Downloads\streamline-sdk-v2.14.16.zip" "$env:TEMP\sl-check" -Force
+$got = "$env:LOCALAPPDATA\victory\nvidia-sdk\Streamline\bin\x64"
+Get-ChildItem $got -Filter *.dll | ForEach-Object {
+  $ref = Get-ChildItem "$env:TEMP\sl-check" -Recurse -Filter $_.Name |
+         Where-Object { $_.FullName -match '\\bin\\x64\\' -and $_.FullName -notmatch '\\development\\' } | Select-Object -First 1
+  '{0,-20} {1}' -f $_.Name, $(if ($ref -and (Get-FileHash $ref.FullName).Hash -eq (Get-FileHash $_.FullName).Hash) { 'MATCH' } else { 'DIFFERENT - stop' })
+}
+```
+
+## 4. Game files: your own dump only
+
+1. Use **only** your own dump of **GTA VI, Xbox Series build v1.0.2.1**, made from an Xbox you own.
+   Don't use files from torrents, repacks, "PC port" sites, Discord or anyone else. Those can carry tampered code that
+   VIctory will run on your PC with your rights.
+2. Put the dump folder somewhere the `Gaming` account can read, e.g. `C:\Games\GTA6\` (the folder with
+   `game_scarlett_master.exe` in it). Put our `victory.exe` in that same folder, next to `game_scarlett_master.exe`.
+3. **Check the game exe against a second copy.** If you dumped it twice (or have a copy on a second drive),
+   both must give the same SHA-256:
+
+   ```powershell
+   (Get-FileHash "C:\Games\GTA6\game_scarlett_master.exe" -Algorithm SHA256).Hash
+   (Get-FileHash "D:\Backup\GTA6\game_scarlett_master.exe" -Algorithm SHA256).Hash
+   ```
+
+   Different results mean one copy has been changed. Don't run either until you know why.
+4. VIctory also knows the genuine exe. The source lists its BLAKE3 hash as
+   `b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93`. When the game starts, the console window prints a
+   `build` line: it must say **`build Xbox Series master (b99f876b…)`**. If it says **`build unknown`**, close it at once.
+   The default 1440p mode refuses an unknown exe by itself, so if it starts at all in that mode, the exe is the known one.
+   Never set `VICTORY_ALLOW_MODDED=1`.
+
+## 5. First start (in the `Gaming` account)
+
+1. Sign in to `Gaming`.
+2. Open `C:\Games\GTA6\` and double-click `victory.exe`. Windows may warn that the publisher is unknown, because our
+   build isn't code-signed. You checked its SHA-256 in step 2, so click **More info → Run anyway**.
+3. It asks once about NVIDIA's DLSS files: type **y**, Enter. Then run the signature check from step 3.
+4. The **first start of a new build compiles every shader** before the first frame. That takes a while and only
+   happens once per build. Let it finish.
+
+## 6. Settings for an RTX 4070 Ti and an Odyssey G8
+
+Press **F1** in the game for the settings menu (arrow keys pick and change, Enter confirms). Most of these take
+effect at the next start, so save and restart after changing them.
+
+| Setting (F1) | Pick | Why |
+| --- | --- | --- |
+| CONSOLE | **SERIES X** | The sharper profile; your card handles it. |
+| SERIES X PICTURE | **2560X1440** | What the project tests. `3840X2160` is much heavier on a 4070 Ti. |
+| DLSS | **QUALITY** | Best picture at 1440p. If it's not smooth, try **BALANCED**. |
+| FRAME GEN TYPE | **DLSS** | Your card has NVIDIA frame generation. |
+| FRAME GENERATION | **2X** | RTX 40 cards do 2x at most. Don't pick 3X to 6X. |
+| MFG UNLOCKER (MOD, RTX 20/30) | **OFF** | A third-party mod for older cards, loaded without any check. |
+| FORCE 3X ON RTX 40 (MOD) | **OFF** | Same third-party mod. Not supported by NVIDIA on your card. |
+| FRAME RATE CAP | **NONE** | Let G-SYNC handle pacing (below). The game renders about 26-30 fps; frame generation doubles what you see. |
+| FULLSCREEN (NO BORDER) | **ON** | Borderless full screen. Alt+Enter also toggles it. |
+| RAY TRACING | **OFF** | The project says it's slow and broken right now. |
+| FRAME GEN PAUSED IN MOVIES | leave **OFF** | The code notes that ON leaves frame generation off for the whole game. |
+
+Monitor and Windows:
+
+- The game outputs **2560x1440** by default. On a 4K Odyssey G8 (Neo G8 or G80SD) Windows scales it up; that's normal.
+  The `4K` output option is much heavier and not recommended on a 4070 Ti. On the ultrawide OLED G8 (3440x1440) it
+  shows as 16:9 with black bars.
+- Play in **borderless full screen**: press **Alt+Enter**. Exclusive full screen isn't used.
+- Turn on **Adaptive-Sync / FreeSync Premium Pro** in the monitor's menu and **G-SYNC Compatible** in the NVIDIA
+  Control Panel (Display → Set up G-SYNC). This keeps frame generation smooth without a cap.
+- Frame generation only works while the game window has focus, and takes about a second to kick in.
+- If you're short of graphics memory (the 4070 Ti has 12 GB), the start screen says so; turn frame generation off
+  first, then try **DLSS BALANCED**.
+
+## 7. Never do these
+
+- Never run `AmericasLauncher.exe`, any "fix", "crack", "helper", "patch" or "DLL fix" `.exe`, or anything from the
+  Skidrow release or links in GitHub issues/comments.
+- Never put DLLs into `%LOCALAPPDATA%\victory\mods`. VIctory loads every DLL in that folder with no check.
+- Never put a `d3d12.dll` or `dxgi.dll` next to `victory.exe`.
+- Never turn off Windows Security or add exclusions for the game folder.
+- Never use your main account to play.
+
+## 8. Signs something is wrong, and what to do
+
+Warning signs:
+
+- A new startup entry: Start → `Startup apps` shows something new, or Task Manager → **Startup apps** has an entry you didn't add.
+- A new scheduled task: Start → `Task Scheduler` → Task Scheduler Library has something recent you don't recognise.
+- **Network traffic while sitting in menus.** VIctory blocks the game from reaching the internet (it only allows
+  127.0.0.1), so `victory.exe` should show **0 Mbps** network in Task Manager → Performance/Processes (or
+  Resource Monitor → Network). Any remote address for `victory.exe` means the exe is not behaving as audited.
+- Windows Security alerts, new browser extensions, or password-reset emails.
+
+What to do:
+
+1. Close the game. Disconnect from the internet.
+2. Sign in to your **main** account, open **Other users**, and **remove** the `Gaming` account (choose "Delete account and data").
+3. Run a **Microsoft Defender Offline scan** (Windows Security → Virus & threat protection → Scan options → Microsoft Defender Offline scan).
+4. If anything turned up, change your important passwords from a different device.
+
+## 9. If it crashes: where the logs are and what to send
+
+Paste `%LOCALAPPDATA%` into File Explorer's address bar (in the `Gaming` account). Send these, from the run that went wrong:
+
+1. The play log: `%LOCALAPPDATA%\victory\logs\victory-nvidia-play-<date>-<time>-<number>.log` (newest one). The console
+   window also prints its path on the `Log: ...` line at the start.
+2. The crash log: `%LOCALAPPDATA%\VIctory\data\7952987A\crashes.log`, plus, if there is one from that run, the newest
+   `victory-<date>-<time>-<number>.crash.log` in `%LOCALAPPDATA%\VIctory\data\7952987A\temp\`.
+3. Say: GPU (RTX 4070 Ti), Windows 11, and the build: our GitHub Actions build from commit `BUILD_COMMIT`.
+
+Before sending, open the logs in Notepad and check they don't contain anything private. Common errors are answered in
+the project's [troubleshooting guide](https://github.com/eldavier888/VIctory-NVIDIA/blob/main/docs/troubleshooting.md).
