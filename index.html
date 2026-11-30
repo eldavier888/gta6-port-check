@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Port Check: live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, blunt security notebook between two friends
+   IDEA: a quarantine lab log — verdict stamps up top, the live work log below
+   PICTURE: two big verdict cards (red = don't run, green = source clean) with a bridge showing they're separate
+   COLOUR and TYPE: white ground, ink, danger red, safe green; Archivo display + Inter body
+   LAYOUT: verdict band, live status, then a timeline of the work, then sources */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1113);--ink:light-dark(#15171a,#eceef0);--mut:light-dark(#5b6168,#9aa1a9);
+ --line:light-dark(#e3e5e8,#272b30);--panel:light-dark(#f5f6f7,#171a1d);
+ --red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fdecee,#2a1216);
+ --grn:light-dark(#137a4f,#4fd49a);--grnbg:light-dark(#e8f6ef,#0f2a1f);
+ --amb:light-dark(#9a5b00,#f0b45a);--ambbg:light-dark(#fff5e3,#2a2010);
+ --you:light-dark(#15171a,#2b3036);--youink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:26px;font-weight:700;margin-bottom:18px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0;font-size:17px}
+.meta{font-size:13px;color:var(--mut);margin-top:10px}
+.live{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--grn);margin-right:6px;vertical-align:middle}
+.live.stale .dot{background:var(--amb)}
+.live strong{font-weight:600}
+.verdicts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch;margin-top:32px}
+.card{border-radius:14px;padding:24px 24px 22px;border:2px solid}
+.card.bad{background:var(--redbg);border-color:var(--red)}
+.card.ok{background:var(--grnbg);border-color:var(--grn)}
+.card.wait{background:var(--ambbg);border-color:var(--amb)}
+.card.none{background:var(--panel);border-color:var(--line)}
+.stamp{display:inline-block;font:800 15px Archivo,sans-serif;padding:6px 12px;border-radius:6px;color:#fff;transform:rotate(-2deg)}
+.bad .stamp{background:var(--red)}.ok .stamp{background:var(--grn)}.wait .stamp{background:var(--amb)}.none .stamp{background:var(--mut)}
+.card h3{font-size:22px;margin:14px 0 8px}
+.card p{margin:0 0 10px}.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+.bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:13px;text-align:center;width:130px}
+.bridge svg{width:60px;height:60px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.minis .card{padding:18px}.minis .card h3{font-size:18px;margin:12px 0 6px}
+.minis .stamp{font-size:13px}
+.risk{margin-top:18px}
+.docs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.doc{display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.doc .soon{font-weight:400;color:var(--mut);font-size:13px}
+.log{display:flex;flex-direction:column;gap:14px;max-width:820px}
+.entry{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 14px Archivo,sans-serif;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.bub{padding:12px 16px;border-radius:14px;border-top-left-radius:4px;background:var(--panel);border:1px solid var(--line);max-width:min(680px,100%)}
+.bub p{margin:0}
+.who{font-size:13px;color:var(--mut);margin-bottom:4px}
+code{font:14px 'JetBrains Mono',monospace;overflow-wrap:anywhere;background:light-dark(#eceef1,#23272c);padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:6px}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.g{background:var(--grnbg);color:var(--grn)}
+.tag.a{background:var(--ambbg);color:var(--amb)}.tag.n{background:light-dark(#eceef1,#23272c);color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px Archivo,sans-serif;margin-bottom:10px}
+.src a{color:var(--ink)}.src li{margin:6px 0}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.alt .bub,.alt .live{background:var(--bg)}
+footer{font-size:13px;color:var(--mut)}
+a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+@media(max-width:760px){.verdicts{grid-template-columns:minmax(0,1fr)}.bridge{flex-direction:row;width:auto}.bridge svg{transform:rotate(90deg);width:40px;height:40px}}
+@media(max-width:600px){.av{width:30px;height:30px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:thud .5s ease-out both}@keyframes thud{from{transform:rotate(-2deg) scale(1.6);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}}
+</style>
+</head>
+<body>
+
+<section class="band">
+ <div class="wrap">
+  <h1>GTA VI on PC, done the trustworthy way</h1>
+  <p class="lede">David wants VIctory-NVIDIA running on his own PC without touching the Skidrow release. The plan: audit the open-source code, build <code>victory.exe</code> ourselves with GitHub Actions, verify every extra file it needs, and write a safe run guide. This page updates itself as the work happens.</p>
+
+  <div class="live" id="live" role="status" aria-live="polite">
+   <span><span class="dot"></span><strong id="liveAge">Loading…</strong></span>
+   <span>Working now: <strong id="current">…</strong></span>
+   <span>Agent: <strong id="agent">…</strong></span>
+  </div>
+
+  <div class="verdicts">
+   <div class="card bad" id="card-launcher">
+    <span class="stamp" data-stamp>DON'T RUN</span>
+    <h3>Skidrow release + AmericasLauncher.exe</h3>
+    <ul>
+     <li>GTA VI is officially PS5 and Xbox Series only. There's no real PC build.</li>
+     <li>Its installer is <code>AmericasLauncher.exe</code>, an unsigned launcher that isn't in the open-source repo and can install other software through winget.</li>
+     <li>Fake GTA 6 PC downloads have been delivering infostealers, RATs and ransomware all year.</li>
+    </ul>
+   </div>
+   <div class="bridge">
+    <svg viewBox="0 0 60 60" role="img" aria-label="not the same thing"><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 30h32" stroke="currentColor" stroke-width="2.5"/><path d="M20 20l20 20" stroke="currentColor" stroke-width="3"/></svg>
+    <span>A clean repo doesn't make the Skidrow bundle safe</span>
+   </div>
+   <div class="card none" id="card-repoSource">
+    <span class="stamp" data-stamp>…</span>
+    <h3>VIctory-NVIDIA source (David's fork)</h3>
+    <ul>
+     <li>A Rust Xbox Series compatibility layer: open source, many contributors.</li>
+     <li>An earlier pattern search found no binaries, encoded scripts, persistence or credential theft.</li>
+     <li>A full read of the build scripts, download scripts and network code is in progress below.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="minis">
+   <div class="card none" id="card-releaseExe">
+    <span class="stamp" data-stamp>…</span>
+    <h3>Upstream prebuilt victory.exe</h3>
+    <p>The unsigned exe on the project's Releases page. We don't use it.</p>
+   </div>
+   <div class="card none" id="card-ourBuild">
+    <span class="stamp" data-stamp>…</span>
+    <h3>Our GitHub Actions build</h3>
+    <p>victory.exe built in the cloud from the audited commit, with its SHA-256 published.</p>
+   </div>
+   <div class="card none" id="card-dependencies">
+    <span class="stamp" data-stamp>…</span>
+    <h3>Extra files (DLSS etc.)</h3>
+    <p>Official NVIDIA and Microsoft files, each checked against a pinned hash.</p>
+   </div>
+  </div>
+
+  <div class="card wait risk" id="card-risk">
+   <span class="stamp">GAME EXE RISK</span>
+   <h3>Is the game file itself dangerous?</h3>
+   <p id="gameExeRisk">Loading…</p>
+  </div>
+
+  <div class="docs">
+   <a class="doc" id="doc-safety" href="https://github.com/eldavier888/gta6-port-check/blob/main/SAFETY_REPORT.md">Safety report <span class="soon">coming soon</span></a>
+   <a class="doc" id="doc-guide" href="https://github.com/eldavier888/gta6-port-check/blob/main/RUN_GUIDE.md">Run guide <span class="soon">coming soon</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>The plan</h2>
+  <ol class="steps">
+   <li><strong>Skip the Skidrow launcher.</strong> AmericasLauncher.exe never gets run, by anyone.</li>
+   <li><strong>Audit the source</strong> of David's fork at one exact commit: build scripts, download scripts, network code, dependencies.</li>
+   <li><strong>Build it in the cloud.</strong> GitHub Actions compiles victory.exe from that commit and publishes its SHA-256.</li>
+   <li><strong>Check every extra file</strong> (DLSS, Streamline) against official hashes and signatures.</li>
+   <li><strong>Run it isolated,</strong> in a separate Windows account, using only a game dump from an Xbox you own.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Live log</h2>
+  <p class="meta" style="margin:-8px 0 18px">Newest first. Refreshes every 30 seconds.</p>
+  <div class="log" id="log"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap src">
+  <h2>Sources</h2>
+  <ul>
+   <li><a href="https://www.pcworld.com/article/3288814/gta-6-isnt-on-pc-no-matter-what-that-sketchy-download-says.html">PCWorld: GTA 6 isn't on PC, no matter what that sketchy download says</a></li>
+   <li><a href="https://techradar.com/pro/security/fake-gta-6-malware-is-on-the-rise-as-release-date-nears-here-are-some-of-the-worst-scams-to-look-out-for">TechRadar: Fake GTA 6 malware is on the rise (Huntress findings)</a></li>
+   <li><a href="https://www.mcafee.com/blogs/mcafee-news/gta-6-meccha-chameleon-gaming-scams-fall-gaming-releases/">McAfee: GTA 6 Is Here. So Are the Scams</a></li>
+   <li><a href="https://www.malwarebytes.com/?p=456116">Malwarebytes: Fake GTA 6 demo sites deliver an infostealer</a></li>
+   <li><a href="https://techradar.com/pro/of-course-this-fake-gta-vi-iso-download-is-malware-testers-reveal-113gb-download-is-99-99-empty-zeroes-with-a-tiny-virus-attached">TechRadar: Fake GTA VI ISO is 99.99% empty zeroes plus a virus</a></li>
+   <li><a href="https://github.com/trustno1-coder/VIctory-NVIDIA">github.com/trustno1-coder/VIctory-NVIDIA</a> (upstream)</li>
+   <li><a href="https://github.com/eldavier888/VIctory-NVIDIA">github.com/eldavier888/VIctory-NVIDIA</a> (David's fork, the one we audit and build)</li>
+  </ul>
+  <footer><p>Static checks only: nothing is run on David's PC. Builds happen on GitHub Actions. The log and verdicts above come from <code>log.json</code> and <code>status.json</code> in this site's repo.</p></footer>
+ </div>
+</section>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const STAMP = {Clean:["ok","CLEAN"],Built:["ok","BUILT"],Suspicious:["bad","SUSPICIOUS"],Malicious:["bad","MALICIOUS"],
+  Unverified:["wait","UNVERIFIED"],"Not checked":["none","NOT CHECKED"],blocked:["wait","BLOCKED"],Blocked:["wait","BLOCKED"]};
+const TAG = {done:"g",finding:"a",working:"n",blocked:"r"};
+let lastStatus = null, lastLog = null, lastOk = 0, failing = false;
+
+function setCard(key, verdict){
+  const el = $("card-" + key); if(!el) return;
+  let [cls, label] = STAMP[verdict] || ["none", String(verdict || "…").toUpperCase()];
+  if(key === "launcher" && (verdict === "Unverified" || verdict === "Suspicious" || verdict === "Malicious")){
+    cls = "bad"; label = verdict === "Malicious" ? "MALICIOUS: DON'T RUN" : "DON'T RUN";
+  }
+  if(key === "repoSource" && verdict === "Clean") label = "SOURCE CLEAN";
+  el.className = el.className.replace(/\b(ok|bad|wait|none)\b/g, "").trim() + " " + cls;
+  el.querySelector("[data-stamp]").textContent = label;
+}
+
+function age(iso){
+  const t = Date.parse(iso); if(isNaN(t)) return "unknown";
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  return m < 1 ? "just now" : m === 1 ? "1 min ago" : m < 120 ? m + " min ago" : Math.round(m / 60) + " h ago";
+}
+
+function fmtTime(iso){
+  const d = new Date(iso); if(isNaN(d)) return String(iso || "");
+  return d.toLocaleString("en-CA",{timeZone:"America/Toronto",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) + " Toronto";
+}
+
+function renderStatus(s){
+  const v = s.verdicts || {};
+  ["launcher","repoSource","releaseExe","ourBuild","dependencies"].forEach(k => setCard(k, v[k]));
+  $("gameExeRisk").textContent = s.gameExeRisk || "";
+  $("current").textContent = s.current || "";
+  $("agent").textContent = s.agent || "";
+}
+
+function renderLog(list){
+  const box = $("log");
+  box.replaceChildren();
+  [...list].sort((a,b) => Date.parse(b.time) - Date.parse(a.time)).forEach(e => {
+    const row = document.createElement("div"); row.className = "entry";
+    const av = document.createElement("div"); av.className = "av"; av.textContent = String(e.step ?? "?");
+    av.title = "Step " + (e.step ?? "?");
+    const wrap = document.createElement("div");
+    const who = document.createElement("div"); who.className = "who";
+    who.textContent = "Step " + (e.step ?? "?") + " · " + fmtTime(e.time) + " · " + (e.agent || "");
+    const bub = document.createElement("div"); bub.className = "bub";
+    const p = document.createElement("p");
+    const tag = document.createElement("span"); tag.className = "tag " + (TAG[e.status] || "n"); tag.textContent = e.status || "";
+    p.append(tag, document.createTextNode(e.text || ""));
+    bub.append(p); wrap.append(who, bub); row.append(av, wrap); box.append(row);
+  });
+}
+
+function renderLive(){
+  const bar = $("live");
+  const upd = lastStatus && lastStatus.updated;
+  let txt = upd ? "Live · updated " + age(upd) : "Loading…";
+  if(failing) txt += " · reconnecting…";
+  bar.classList.toggle("stale", failing);
+  $("liveAge").textContent = txt;
+}
+
+async function getJSON(name){
+  const r = await fetch(name + "?t=" + Date.now(), {cache:"no-store"});
+  if(!r.ok) throw new Error(name + " " + r.status);
+  return r.json();
+}
+
+async function checkDoc(id, file){
+  try{
+    const r = await fetch(file + "?t=" + Date.now(), {method:"HEAD", cache:"no-store"});
+    const soon = $(id).querySelector(".soon");
+    if(r.ok && soon) soon.remove();
+  }catch(_){}
+}
+
+async function tick(){
+  try{
+    const [s, l] = await Promise.all([getJSON("status.json"), getJSON("log.json")]);
+    lastStatus = s; lastLog = l; failing = false; lastOk = Date.now();
+    renderStatus(s); renderLog(Array.isArray(l) ? l : []);
+  }catch(_){
+    failing = true;
+  }
+  renderLive();
+  checkDoc("doc-safety","SAFETY_REPORT.md");
+  checkDoc("doc-guide","RUN_GUIDE.md");
+}
+
+tick();
+setInterval(tick, 30000);
+setInterval(renderLive, 15000);
+})();
+</script>
+</body>
+</html>
