@@ -9,5 +9,5 @@
   "gameExeRisk": "Not yet confirmed. Xbox Series games are x86-64, so VIctory may run the game exe's code directly on your PC's CPU. If that's true, a tampered game exe is as dangerous as a malicious launcher.",
   "current": "Step 1: reading build scripts, download scripts and workflows line by line",
   "agent": "Cursor agent (Claude Opus 5.5)",
-  "updated": "2026-11-29T22:49:14-05:00"
+  "updated": "2026-11-29T22:49:17-05:00"
 }
