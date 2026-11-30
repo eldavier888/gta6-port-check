@@ -141,14 +141,60 @@ Get-ChildItem $got -Filter *.dll | ForEach-Object {
    The default 1440p mode refuses an unknown exe by itself, so if it starts at all in that mode, the exe is the known one.
    Never set `VICTORY_ALLOW_MODDED=1`.
 
-## 5. First start (in the `Gaming` account)
+## 5. First launch (in the `Gaming` account)
+
+### Before you start: a 2-minute checklist
+
+| Check | How | Must be |
+| --- | --- | --- |
+| Windows version | Start → type `winver` → Enter | **Windows 11**. (Windows 10 would also need Microsoft's D3D12 runtime; on 11 you skip that.) |
+| NVIDIA driver | Right-click the desktop → NVIDIA Control Panel → Help → System Information, or the NVIDIA App | The **latest Game Ready driver**, installed from nvidia.com or the NVIDIA App only. |
+| GPU scheduling | Start → `Graphics settings` → Advanced/Default graphics settings | **Hardware-accelerated GPU scheduling: On** (restart after changing). Frame generation needs it. |
+| VC++ runtime | Start → `Installed apps` → search `Visual C++` | **Microsoft Visual C++ 2015-2022 Redistributable (x64)** listed (section 3 if not). |
+| Our victory.exe | PowerShell, in the game folder: `(Get-FileHash .\victory.exe -Algorithm SHA256).Hash` | `BD5C867370B3DE7B3A227F48EFFF3F51E5A1C12ECAD965AA1C6D5DC291C34B19` |
+| Game exe | Section 4 step 3 (compare with a second, independent copy of your own dump) | Both hashes identical. |
+| File placement | Open the game folder | `victory.exe` sits **in the same folder** as `game_scarlett_master.exe`. |
+
+To open PowerShell in the game folder: open the folder in File Explorer, click the address bar, type `powershell`, press Enter.
+
+### Start it
 
 1. Sign in to `Gaming`.
-2. Open `C:\Games\GTA6\` and double-click `victory.exe`. Windows may warn that the publisher is unknown, because our
-   build isn't code-signed. You checked its SHA-256 in step 2, so click **More info → Run anyway**.
-3. It asks once about NVIDIA's DLSS files: type **y**, Enter. Then run the signature check from step 3.
-4. The **first start of a new build compiles every shader** before the first frame. That takes a while and only
-   happens once per build. Let it finish.
+2. Open the game folder and double-click `victory.exe`. Windows may warn that the publisher is unknown, because our
+   build isn't code-signed. You checked its SHA-256 above, so click **More info → Run anyway**.
+3. A black console window opens. In its first lines, check:
+   - `Log: C:\Users\...\AppData\Local\victory\logs\victory-nvidia-play-....log`: where this run's log goes.
+   - `build          Xbox Series master (b99f876b…)`. **If it says `build unknown`, close the window at once.**
+4. **First-start question:** `NVIDIA's DLSS and frame generation files are not on this PC yet ... Download them now? [Y/n]`
+   → press **Enter** (yes). It downloads about 70 MB from NVIDIA's GitHub and checks NVIDIA's signature on each file.
+   Afterwards, run the signature check in section 3.
+   - If you ever see `Turn MFG Unlocker on? [y/N]`, press **Enter** (no). It shouldn't appear on an RTX 40.
+   - If it says `No NVIDIA files: running without DLSS`, the download was skipped. That's fixable later with
+     `victory.exe get-dlss`.
+5. **Shader warm-up:** the first start of a new build translates and builds every shader before the first frame, and
+   says so in the console. This can take many minutes. Let it finish; it happens once per build.
+   (Some builds instead play about 20 seconds and restart by themselves. If it closes and doesn't come back, start
+   `victory.exe` again.)
+6. **What success looks like in the first 30 seconds:** the game window opens, and the top of the picture shows a
+   notice for about 30 seconds. With frame generation set up it should read
+   **`FRAME GEN: DLSS, SUPPORTED HERE (F1 MENU: 2X-6X)`** and **`MORE THAN 2X NEEDS AN RTX 50 CARD`** (normal for your card).
+   If it says `DLSS FRAME GEN: WINDOWS GPU SCHEDULING (HAGS) IS OFF` or `NVIDIA DRIVER IS OUT OF DATE`, fix that
+   and restart.
+7. **Stuck on an account picker?** Press **Enter** (or **A** on an Xbox controller). It picks the offline local user.
+8. Press **F1**, set the settings from section 6, then choose **SAVE AND RESTART NOW**.
+9. Play a few minutes. Press **F3** for the stats panel and note the FPS numbers.
+
+### After every play session (so the next fix can be found)
+
+Copy these from the `Gaming` account into `E:\Repos\GTA 6 Project\playtest\session-01\` (then `session-02`, …),
+via a USB stick or a shared folder:
+
+- everything in `%LOCALAPPDATA%\victory\logs\` from that day,
+- `%LOCALAPPDATA%\VIctory\data\7952987A\crashes.log` (if it exists),
+- the newest `*.crash.log` in `%LOCALAPPDATA%\VIctory\data\7952987A\temp\` (if any),
+- a `notes.md` you write: what you did, how far you got, what broke, the FPS you saw (F3).
+
+Then type **next** in the Cursor chat.
 
 ## 6. Settings for an RTX 4070 Ti and an Odyssey G8
 
@@ -171,9 +217,11 @@ effect at the next start, so save and restart after changing them.
 
 Monitor and Windows:
 
-- The game outputs **2560x1440** by default. On a 4K Odyssey G8 (Neo G8 or G80SD) Windows scales it up; that's normal.
-  The `4K` output option is much heavier and not recommended on a 4070 Ti. On the ultrawide OLED G8 (3440x1440) it
-  shows as 16:9 with black bars.
+- The game outputs **2560x1440**, the G8's native resolution, so it's pixel-for-pixel. Keep Windows at 2560x1440 and
+  the monitor at its highest refresh rate.
+- **Frame rate:** the game's own 30 fps lock is already lifted (FRAME RATE CAP: NONE), so the rendered rate is
+  limited only by speed. Expect roughly 26-35 fps rendered, and about double shown with frame generation 2X.
+  If driving, cutscenes or timers ever look sped up or out of sync, set FRAME RATE CAP to **30 (THE GAME)** and note it.
 - Play in **borderless full screen**: press **Alt+Enter**. Exclusive full screen isn't used.
 - Turn on **Adaptive-Sync / FreeSync Premium Pro** in the monitor's menu and **G-SYNC Compatible** in the NVIDIA
   Control Panel (Display → Set up G-SYNC). This keeps frame generation smooth without a cap.
