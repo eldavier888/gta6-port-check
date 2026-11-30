@@ -7,7 +7,7 @@
     "dependencies": "Unverified"
   },
   "gameExeRisk": "HIGH if the exe isn't genuine. Confirmed from source: the game exe runs as native code inside victory.exe with your full user rights, with no sandbox. A tampered game_scarlett_master.exe can do anything a program you double-click can (read your files, start programs). Only use your own dump; victory's default 1440p mode refuses any exe that isn't the known retail build.",
-  "current": "Paused: waiting for a sandboxed agent for steps 4, 5 and the 6b downloads/scans",
-  "agent": "Cursor agent (Claude Opus 5.5)",
-  "updated": "2026-11-29T22:59:39-05:00"
+  "current": "Part A1/A2: writing the verification workflow (runs on GitHub, not on David's PC)",
+  "agent": "Cursor / Opus 5.5",
+  "updated": "2026-11-29T23:38:53-05:00"
 }
