@@ -1,0 +1,46 @@
+run: https://github.com/eldavier888/gta6-port-check/actions/runs/46354771300
+clamav: ClamAV 1.5.4/28196/Sun Nov 29 06:25:42 2026
+
+## sha256
+cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b  VC_redist.x64.exe
+9880aa91602dd51dd6cf7911a2bca7a2323513b15338573cde014b3356eeaff2  d3d12.nupkg
+8a23d826b25b4329522ff451cb52b7f2b34d7f2913cfeb878371ce8bd765fe2d  d3d12__D3D12Core.dll
+f78da87ef7a59f02dce8eccc06a97ef54a1badd3f6f9e45e506265ea01cd489a  our-victory.exe
+32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b  streamline.zip
+d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e  streamline__nvngx_dlss.dll
+8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7  streamline__nvngx_dlssg.dll
+38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75  streamline__sl.common.dll
+18871eea87c90345da97d8109faa81ea7d5840e8d99b51b55b0e46cfa177f84e  streamline__sl.dlss.dll
+3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f  streamline__sl.dlss_g.dll
+b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf  streamline__sl.interposer.dll
+5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770  streamline__sl.pcl.dll
+443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122  streamline__sl.reflex.dll
+80612b22a3cb76503a361caf241afd54d110c64ffc2a6e0efd9b7edb30415a3f  upstream-victory.exe
+
+## clamscan
+/home/runner/work/_temp/verify/our-victory.exe: OK
+/home/runner/work/_temp/verify/streamline__sl.dlss_g.dll: OK
+/home/runner/work/_temp/verify/streamline__sl.interposer.dll: OK
+/home/runner/work/_temp/verify/VC_redist.x64.exe: OK
+/home/runner/work/_temp/verify/streamline__sl.reflex.dll: OK
+/home/runner/work/_temp/verify/streamline__nvngx_dlss.dll: OK
+/home/runner/work/_temp/verify/streamline__sl.dlss.dll: OK
+/home/runner/work/_temp/verify/d3d12__D3D12Core.dll: OK
+/home/runner/work/_temp/verify/streamline__sl.pcl.dll: OK
+/home/runner/work/_temp/verify/d3d12.nupkg: OK
+/home/runner/work/_temp/verify/streamline.zip: OK
+/home/runner/work/_temp/verify/streamline__nvngx_dlssg.dll: OK
+/home/runner/work/_temp/verify/streamline__sl.common.dll: OK
+/home/runner/work/_temp/verify/upstream-victory.exe: OK
+
+----------- SCAN SUMMARY -----------
+Known viruses: 3628222
+Engine version: 1.5.4
+Scanned directories: 1
+Scanned files: 14
+Infected files: 0
+Data scanned: 1023.52 MiB
+Data read: 409.70 MiB (ratio 2.50:1)
+Time: 244.468 sec (4 m 4 s)
+Start Date: 2026:11:30 04:45:02
+End Date:   2026:11:30 04:49:07

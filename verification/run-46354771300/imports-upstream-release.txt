@@ -1,0 +1,503 @@
+
+Dump of file D:\a\_temp\verify\upstream\victory.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    ntdll.dll
+             140B73798 Import Address Table
+             140E766D8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         12C NtCreateNamedPipeFile
+                         2A7 NtWriteFile
+                         64D RtlUnwindEx
+                         540 RtlPcToFileHeader
+                         476 RtlGetVersion
+                           0 NtQueryInformationThread
+                         1AE NtOpenFile
+                           0 NtQueryVirtualMemory
+                           0 NtWriteVirtualMemory
+                         30A RtlCaptureContext
+                         218 NtReadFile
+                         52C RtlNtStatusToDosError
+
+    KERNEL32.dll
+             140B73000 Import Address Table
+             140E75F40 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         385 HeapSize
+                          9D CloseHandle
+                         2A5 GetModuleHandleW
+                         2DD GetProcAddress
+                         241 GetCurrentProcess
+                         590 SetProcessWorkingSetSizeEx
+                         28D GetLastError
+                         3F6 LoadLibraryExW
+                          D4 CreateDirectoryW
+                         569 SetFilePointerEx
+                         5AB SetThreadStackGuarantee
+                         23A GetCurrentDirectoryW
+                         200 GetCommandLineW
+                         3E4 LCMapStringW
+                         68E lstrlenW
+                         1A3 FindFirstFileExW
+                         19D FindClose
+                         5D3 SwitchToThread
+                         626 WaitForSingleObjectEx
+                         3F4 LoadLibraryA
+                          F3 CreateMutexA
+                         4E6 ReleaseMutex
+                         27C GetFinalPathNameByHandleW
+                         136 DeleteFileW
+                         267 GetExitCodeProcess
+                         262 GetEnvironmentStringsW
+                         2E6 GetProcessId
+                         35D GetWindowsDirectoryW
+                         264 GetEnvironmentVariableW
+                          B3 CompareStringW
+                         55A SetEnvironmentVariableW
+                         311 GetSystemDirectoryW
+                         273 GetFileInformationByHandleEx
+                         308 GetStringTypeW
+                         593 SetStdHandle
+                         1EA GetCPInfo
+                         2C6 GetOEMCP
+                         1DB GetACP
+                         3BE IsValidCodePage
+                         5FB UnhandledExceptionFilter
+                         1FF GetCommandLineA
+                         3B8 IsProcessorFeaturePresent
+                         12F DeleteCriticalSection
+                         397 InitializeCriticalSectionEx
+                         3F0 LeaveCriticalSection
+                         157 EnterCriticalSection
+                         153 EncodePointer
+                         1C4 FlsGetValue
+                         56C SetFileTime
+                         301 GetStartupInfoW
+                         39A InitializeSListHead
+                         498 RaiseException
+                         1B4 FindNextFileW
+                         482 QueryPerformanceFrequency
+                         329 GetTempPathW
+                          88 CancelIo
+                         31B GetSystemTimePreciseAsFileTime
+                          B2 CompareStringOrdinal
+                         623 WaitForMultipleObjects
+                         27A GetFileType
+                         3BA IsThreadAFiber
+                         1D3 FreeEnvironmentStringsW
+                         1C6 FlsSetValue
+                         285 GetFullPathNameW
+                         1C2 FlsAlloc
+                         566 SetFileInformationByHandle
+                         303 GetStdHandle
+                         1C8 FlushFileBuffers
+                          C2 CopyFileExW
+                          EA CreateHardLinkW
+                         383 HeapReAlloc
+                         1C3 FlsFree
+                         270 GetFileAttributesW
+                         5C1 SetWaitableTimer
+                         11D CreateWaitableTimerExW
+                         229 GetConsoleOutputCP
+                         65F WriteConsoleW
+                         4A6 ReadConsoleW
+                         10F CreateThread
+                         4AA ReadFileEx
+                         5CB SleepEx
+                         40D LockFileEx
+                         661 WriteFileEx
+
+    bcryptprimitives.dll
+             140B73318 Import Address Table
+             140E76258 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 ProcessPrng
+
+    user32.dll
+             140B73868 Import Address Table
+             140E767A8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 GetWindowThreadProcessId
+                           0 DefWindowProcW
+                           0 GetKeyboardLayoutList
+                           0 GetAsyncKeyState
+                           0 SetWindowPos
+                           0 ActivateKeyboardLayout
+                           0 GetDpiForWindow
+                           0 GetSystemMetricsForDpi
+                           0 GetRawInputData
+                           0 SetFocus
+                           0 MapVirtualKeyW
+                           0 IsWindowVisible
+                           0 AdjustWindowRect
+                           0 SetForegroundWindow
+                           0 ShowWindow
+                           0 GetClassNameW
+                           0 EnumWindows
+                           0 InternalGetWindowText
+                           0 SetWindowTextW
+                           0 DispatchMessageW
+                           0 TranslateMessage
+                           0 GetMessageW
+                           0 GetWindowTextW
+                           0 GetWindowTextLengthW
+                           0 SendMessageW
+                           0 DialogBoxIndirectParamW
+                           0 EndDialog
+                           0 GetDlgItem
+                           0 MessageBoxW
+                           0 CreateIconIndirect
+                           0 ReleaseDC
+                           0 GetDC
+                           0 LoadImageW
+                           0 PostMessageW
+                           0 GetSystemMetrics
+                           0 GetForegroundWindow
+                           0 RegisterRawInputDevices
+                           0 SetWindowLongPtrW
+                           0 SetPropW
+                           0 GetWindowLongPtrW
+                           0 SystemParametersInfoW
+                           0 SetCursorPos
+                           0 GetCursorPos
+                           0 GetWindowRect
+                           0 GetWindowLongW
+                           0 CreateWindowExW
+                           0 CreateWindowExA
+                           0 ClientToScreen
+                           0 GetClientRect
+                           0 ShowCursor
+                           0 ClipCursor
+                           0 IsIconic
+                           0 CallWindowProcW
+                           0 SetCursor
+                           0 LoadCursorW
+                           0 GetPropW
+                           0 GetMonitorInfoW
+                           0 MonitorFromWindow
+                           0 SetWindowLongW
+                           0 DestroyWindow
+                           0 RemovePropW
+                           0 GetParent
+                           0 RegisterClassExW
+
+    gdi32.dll
+             140B73368 Import Address Table
+             140E762A8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 DeleteObject
+                           0 CreateCompatibleDC
+                           0 DeleteDC
+                           0 CreateDIBSection
+                           0 GetGlyphOutlineW
+                           0 CreateBitmap
+                           0 GetStockObject
+                           0 CreateFontW
+                           0 GetGlyphIndicesW
+                           0 SelectObject
+
+    kernel32.dll
+             140B73428 Import Address Table
+             140E76368 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 CreateFileW
+                           0 ResetEvent
+                           0 GetCurrentThreadId
+                           0 TerminateThread
+                           0 OpenThread
+                           0 ReadFile
+                           0 SetConsoleMode
+                           0 GetCurrentThreadStackLimits
+                           0 ExitProcess
+                           0 SetThreadExecutionState
+                           0 SetEvent
+                           0 ReadProcessMemory
+                           0 PowerCreateRequest
+                           0 PowerSetRequest
+                           0 PowerClearRequest
+                           0 CreateEventW
+                           0 UnmapViewOfFile
+                           0 LoadLibraryW
+                           0 MapViewOfFile
+                           0 UnregisterWaitEx
+                           0 K32GetPerformanceInfo
+                           0 VirtualFree
+                           0 GetConsoleMode
+                           0 VirtualQueryEx
+                           0 GetWriteWatch
+                           0 GetConsoleScreenBufferInfo
+                           0 ResetWriteWatch
+                           0 VirtualQuery
+                           0 GlobalMemoryStatusEx
+                           0 K32GetProcessMemoryInfo
+                           0 VirtualProtect
+                           0 CreateFileMappingW
+                           0 DeviceIoControl
+                           0 VirtualAlloc
+                           0 WideCharToMultiByte
+                           0 MultiByteToWideChar
+                           0 GetLogicalDrives
+                           0 RegisterWaitForSingleObject
+                           0 SetConsoleTextAttribute
+                           0 GetOverlappedResult
+                           0 GetDiskFreeSpaceExW
+                           0 GetFileInformationByHandle
+                           0 GetProcessAffinityMask
+                           0 WriteProcessMemory
+                           0 GetSystemCpuSetInformation
+                           0 GetModuleHandleA
+                           0 GetUserDefaultLocaleName
+                           0 RtlCaptureStackBackTrace
+                           0 SetProcessDefaultCpuSets
+                           0 WriteFile
+                           0 GetOverlappedResultEx
+                           0 SetUnhandledExceptionFilter
+                           0 CancelIoEx
+                           0 GetThreadGroupAffinity
+                           0 SetThreadGroupAffinity
+                           0 GetSystemTimeAsFileTime
+                           0 GetCurrentProcessorNumber
+                           0 FormatMessageW
+                           0 ReOpenFile
+                           0 CreateToolhelp32Snapshot
+                           0 Thread32First
+                           0 Thread32Next
+                           0 SetThreadSelectedCpuSets
+                           0 FlushInstructionCache
+                           0 IsDebuggerPresent
+                           0 DebugBreak
+                           0 AddVectoredExceptionHandler
+                           0 RtlLookupFunctionEntry
+                           0 RtlVirtualUnwind
+                           0 QueryPerformanceCounter
+                           0 GetLocalTime
+                           0 HeapAlloc
+                           0 GetLogicalProcessorInformationEx
+                           0 GetProcessHeaps
+                           0 HeapSummary
+                           0 GetTickCount64
+                           0 VirtualUnlock
+                           0 GetXStateFeaturesMask
+                           0 LocateXStateFeature
+                           0 K32QueryWorkingSetEx
+                           0 GetSystemInfo
+                           0 K32EmptyWorkingSet
+                           0 MoveFileExW
+                           0 HeapFree
+                           0 GetThreadDescription
+                           0 GetThreadPriority
+                           0 LocalFree
+                           0 Sleep
+                           0 LoadLibraryExA
+                           0 CreateProcessW
+                           0 GetCurrentThread
+                           0 WaitForSingleObject
+                           0 HeapCreate
+                           0 SetPriorityClass
+                           0 SetProcessInformation
+                           0 GetSystemTimes
+                           0 GetCurrentProcessId
+                           0 DisableThreadLibraryCalls
+                           0 GetModuleHandleExW
+                           0 GetModuleHandleExA
+                           0 GetModuleFileNameA
+                           0 SetThreadPriority
+                           0 DuplicateHandle
+                           0 GetProcessTimes
+                           0 GetModuleFileNameW
+                           0 SetLastError
+                           0 FreeLibrary
+                           0 TerminateProcess
+                           0 GetProcessHeap
+
+    api-ms-win-core-synch-l1-2-0.dll
+             140B732D8 Import Address Table
+             140E76218 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WakeByAddressAll
+                           0 WaitOnAddress
+                           0 WakeByAddressSingle
+
+    winmm.dll
+             140B73A68 Import Address Table
+             140E769A8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 timeBeginPeriod
+
+    ole32.dll
+             140B73800 Import Address Table
+             140E76740 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 CoCreateInstance
+                           0 CoUninitialize
+                           0 CoInitializeEx
+
+    d3dcompiler_47.dll
+             140B73328 Import Address Table
+             140E76268 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 D3DCreateBlob
+                           0 D3DCompile
+
+    dxgi.dll
+             140B73350 Import Address Table
+             140E76290 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 CreateDXGIFactory1
+                           0 CreateDXGIFactory2
+
+    oleaut32.dll
+             140B73820 Import Address Table
+             140E76760 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 GetErrorInfo
+                           0 SysStringLen
+                           0 SysFreeString
+
+    api-ms-win-core-winrt-error-l1-1-0.dll
+             140B732F8 Import Address Table
+             140E76238 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 RoOriginateErrorW
+
+    xinput1_4.dll
+             140B73A88 Import Address Table
+             140E769C8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 XInputSetState
+                           0 XInputGetState
+
+    bcrypt.dll
+             140B73308 Import Address Table
+             140E76248 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 BCryptGenRandom
+
+    advapi32.dll
+             140B732A0 Import Address Table
+             140E761E0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 RegGetValueW
+
+    dwmapi.dll
+             140B73340 Import Address Table
+             140E76280 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 DwmSetWindowAttribute
+
+    setupapi.dll
+             140B73840 Import Address Table
+             140E76780 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 SetupDiGetClassDevsW
+                           0 SetupDiEnumDeviceInterfaces
+                           0 SetupDiGetDeviceInterfaceDetailW
+                           0 SetupDiDestroyDeviceInfoList
+
+    hid.dll
+             140B733C0 Import Address Table
+             140E76300 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 HidP_GetValueCaps
+                           0 HidP_MaxUsageListLength
+                           0 HidD_GetHidGuid
+                           0 HidD_GetSerialNumberString
+                           0 HidD_GetFeature
+                           0 HidD_GetPreparsedData
+                           0 HidP_GetUsageValue
+                           0 HidP_GetUsages
+                           0 HidD_GetProductString
+                           0 HidD_FreePreparsedData
+                           0 HidP_GetCaps
+                           0 HidD_GetAttributes
+
+    api-ms-win-core-memory-l1-1-6.dll
+             140B732C0 Import Address Table
+             140E76200 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 MapViewOfFile3
+                           0 VirtualAlloc2
+
+    api-ms-win-core-memory-l1-1-5.dll
+             140B732B0 Import Address Table
+             140E761F0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 UnmapViewOfFile2
+
+    wintrust.dll
+             140B73A78 Import Address Table
+             140E769B8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 WinVerifyTrust
+
+  Section contains the following delay load imports:
+
+    d3d12.dll
+              00000001 Characteristics
+      00000001414AD128 Address of HMODULE
+      0000000140E98440 Import Address Table
+      0000000140E75958 Import Name Table
+      0000000140E75A08 Bound Import Name Table
+      0000000000000000 Unload Import Name Table
+                     0 time date stamp
+
+                                    0000000140B1383C     0 D3D12GetDebugInterface
+                                    0000000140B13824     0 D3D12SerializeVersionedRootSignature
+                                    0000000140B13830     0 D3D12CreateVersionedRootSignatureDeserializer
+                                    0000000140B13818     0 D3D12CreateDevice
+
+  Summary
+
+      635000 .data
+        1000 .fptable
+       6E000 .pdata
+      306000 .rdata
+       10000 .reloc
+      B72000 .text

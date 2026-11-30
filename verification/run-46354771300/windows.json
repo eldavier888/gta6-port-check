@@ -1,0 +1,323 @@
+{
+  "run": "https://github.com/eldavier888/gta6-port-check/actions/runs/46354771300",
+  "runner": "win25-vs2026 20261123.321.1",
+  "streamlineZip": {
+    "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+    "sha256": "32041E51DB0CAB709A271B72A352281B690C2ABBD669A827809401A5DD23956B",
+    "expected": "32041E51DB0CAB709A271B72A352281B690C2ABBD669A827809401A5DD23956B",
+    "matches": true
+  },
+  "d3d12Package": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.614.1/microsoft.direct3d.d3d12.1.614.1.nupkg",
+    "sha256": "9880AA91602DD51DD6CF7911A2BCA7A2323513B15338573CDE014B3356EEAFF2",
+    "expected": "9880AA91602DD51DD6CF7911A2BCA7A2323513B15338573CDE014B3356EEAFF2",
+    "matches": true
+  },
+  "files": [
+    {
+      "group": "upstream-release",
+      "name": "victory.exe",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA/releases/download/v2026.11.29.05/victory.exe",
+      "version": "v2026.11.29.05",
+      "sha256": "80612B22A3CB76503A361CAF241AFD54D110C64FFC2A6E0EFD9B7EDB30415A3F",
+      "size": 15810048,
+      "expectedSha256": "80612B22A3CB76503A361CAF241AFD54D110C64FFC2A6E0EFD9B7EDB30415A3F",
+      "hashMatches": true,
+      "fileVersion": null,
+      "productVersion": null,
+      "company": null,
+      "signatureStatus": "NotSigned",
+      "signer": null,
+      "signerIssuer": null,
+      "timestamper": null,
+      "imports": {
+        "dlls": [
+          "advapi32.dll",
+          "api-ms-win-core-memory-l1-1-5.dll",
+          "api-ms-win-core-memory-l1-1-6.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-core-winrt-error-l1-1-0.dll",
+          "bcrypt.dll",
+          "bcryptprimitives.dll",
+          "d3dcompiler_47.dll",
+          "dwmapi.dll",
+          "dxgi.dll",
+          "gdi32.dll",
+          "hid.dll",
+          "kernel32.dll",
+          "ntdll.dll",
+          "ole32.dll",
+          "oleaut32.dll",
+          "setupapi.dll",
+          "user32.dll",
+          "winmm.dll",
+          "wintrust.dll",
+          "xinput1_4.dll"
+        ],
+        "delayLoad": [
+          "d3d12.dll"
+        ]
+      },
+      "urls": [
+        "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/$Version/microsoft.direct3d.d3d12.$Version.nupkg",
+        "https://github.com/clap-rs/clap/issues",
+        "https://github.com/clap-rs/clap/issues/rustc/48a229ceaefd4985c50990b14116b6d856af0985/library",
+        "https://github.com/clap-rs/clap/issuesC:",
+        "https://github.com/dashdogy/MFG-Unlocker/releases/download/v$version/MFGUnlocker-v$version.zip",
+        "https://github.com/NVIDIA-RTX/Streamline/releases/download/$StreamlineTag/streamline-sdk-$StreamlineTag.zip",
+        "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/$Tag/Kits/FidelityFX"
+      ],
+      "hosts": [
+        "api.nuget.org",
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    {
+      "group": "our-build",
+      "name": "victory.exe",
+      "url": "eldavier888/VIctory-NVIDIA@e9151348 (rebuilt in this run)",
+      "version": null,
+      "sha256": "F78DA87EF7A59F02DCE8ECCC06A97EF54A1BADD3F6F9E45E506265EA01CD489A",
+      "size": 15683072,
+      "fileVersion": null,
+      "productVersion": null,
+      "company": null,
+      "signatureStatus": "NotSigned",
+      "signer": null,
+      "signerIssuer": null,
+      "timestamper": null,
+      "imports": {
+        "dlls": [
+          "advapi32.dll",
+          "api-ms-win-core-memory-l1-1-5.dll",
+          "api-ms-win-core-memory-l1-1-6.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-core-winrt-error-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "bcrypt.dll",
+          "bcryptprimitives.dll",
+          "d3dcompiler_47.dll",
+          "dwmapi.dll",
+          "dxgi.dll",
+          "gdi32.dll",
+          "hid.dll",
+          "kernel32.dll",
+          "ntdll.dll",
+          "ole32.dll",
+          "oleaut32.dll",
+          "setupapi.dll",
+          "user32.dll",
+          "vcruntime140.dll",
+          "winmm.dll",
+          "wintrust.dll",
+          "xinput1_4.dll"
+        ],
+        "delayLoad": [
+          "d3d12.dll"
+        ]
+      },
+      "urls": [
+        "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/$Version/microsoft.direct3d.d3d12.$Version.nupkg",
+        "https://github.com/clap-rs/clap/issues",
+        "https://github.com/clap-rs/clap/issues/rustc/48a229ceaefd4985c50990b14116b6d856af0985/library",
+        "https://github.com/clap-rs/clap/issuesC:",
+        "https://github.com/dashdogy/MFG-Unlocker/releases/download/v$version/MFGUnlocker-v$version.zip",
+        "https://github.com/NVIDIA-RTX/Streamline/releases/download/$StreamlineTag/streamline-sdk-$StreamlineTag.zip",
+        "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/$Tag/Kits/FidelityFX"
+      ],
+      "hosts": [
+        "api.nuget.org",
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.interposer.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "B1D7395AEBD7B9722841D64DCF7433680020B6A8E421F851C16D5BA0C2182EDF",
+      "size": 652928,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.common.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "38EEA3B4209AFC455636EA372B5933D65FCC13BECEC6C84D101DCFC4D8648F75",
+      "size": 843904,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.dlss.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "18871EEA87C90345DA97D8109FAA81EA7D5840E8D99B51B55B0E46CFA177F84E",
+      "size": 422016,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.dlss_g.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "3ED9538DF724993BEA8A050195A6A78B9C8C8A566D5B05ADE477AAB3C390E90F",
+      "size": 637056,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.reflex.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "443577E869352436FF7EC8F4D9C90418D3E95368436CE219261E0F4F07A38122",
+      "size": 388736,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "sl.pcl.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "5698C38E722318681F215C9FE68E45B9BEDD51378ACC699D8EEE26E961E57770",
+      "size": 360064,
+      "fileVersion": "2,14,16,0",
+      "productVersion": "2,14,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "nvngx_dlss.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "D00B5B0AB29C3CA101B70C3A5ECB3A01B7EF33766A3383A28A18623083E6123E",
+      "size": 58956912,
+      "fileVersion": "310,9,16,0",
+      "productVersion": "310,9,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=1005bk6, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "nvidia-streamline",
+      "name": "nvngx_dlssg.dll",
+      "url": "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip (inside, bin/x64)",
+      "version": "v2.14.16",
+      "sha256": "8D59D49B36410DD6B62FEF2503A5871D347415BD85D943FA0848563A95DD50C7",
+      "size": 7506544,
+      "fileVersion": "310,9,16,0",
+      "productVersion": "310,9,16,0",
+      "company": "NVIDIA",
+      "signatureStatus": "Valid",
+      "signer": "CN=NVIDIA Corporation, OU=1005bk6, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US",
+      "signerIssuer": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+      "timestamper": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US"
+    },
+    {
+      "group": "d3d12-agility-sdk",
+      "name": "D3D12Core.dll",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.614.1/microsoft.direct3d.d3d12.1.614.1.nupkg (build/native/bin/x64)",
+      "version": "1.614.1",
+      "sha256": "8A23D826B25B4329522FF451CB52B7F2B34D7F2913CFEB878371CE8BD765FE2D",
+      "size": 3328032,
+      "expectedSha256": "8A23D826B25B4329522FF451CB52B7F2B34D7F2913CFEB878371CE8BD765FE2D",
+      "hashMatches": true,
+      "fileVersion": "1.614.1.0.20240716.3",
+      "productVersion": "1.614.1.0.20240716.3",
+      "company": "Microsoft Corporation",
+      "signatureStatus": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signerIssuer": "CN=Microsoft Code Signing PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "timestamper": "CN=Microsoft Time-Stamp Service, OU=nShield TSS ESN:8603-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "group": "vc-redist",
+      "name": "VC_redist.x64.exe",
+      "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe -> https://download.visualstudio.microsoft.com/download/pr/e9604e21-4b79-4096-a4b3-1b63d4b55b4d/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+      "version": null,
+      "sha256": "CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B",
+      "size": 25635768,
+      "fileVersion": "14.44.35211.0",
+      "productVersion": "14.44.35211.0",
+      "company": "Microsoft Corporation",
+      "signatureStatus": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "signerIssuer": "CN=Microsoft Code Signing PCA 2011, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "timestamper": "CN=Microsoft Time-Stamp Service, OU=nShield TSS ESN:A935-03E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    }
+  ],
+  "compare": {
+    "importsOnlyInUpstream": [],
+    "importsOnlyInOurs": [
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "vcruntime140.dll"
+    ],
+    "delayLoadUpstream": [
+      "d3d12.dll"
+    ],
+    "delayLoadOurs": [
+      "d3d12.dll"
+    ],
+    "hostsOnlyInUpstream": [],
+    "hostsOnlyInOurs": [],
+    "urlsOnlyInUpstream": [],
+    "urlsOnlyInOurs": []
+  },
+  "defender": {
+    "update": "Signature update started . . .\r\nService Version: 4.18.26100.4\r\nEngine Version: 1.1.26100.4\r\nAntiSpyware Signature Version: 1.463.443.0\r\nAntiVirus Signature Version: 1.463.443.0\r\nSignature update finished.",
+    "exitCode": 0,
+    "output": "Scan starting...\r\nScan finished.\r\nScanning D:\\a\\_temp\\verify\\scan found no threats.",
+    "engine": "1.1.26100.4",
+    "signatures": "1.463.531.0",
+    "threats": []
+  }
+}
