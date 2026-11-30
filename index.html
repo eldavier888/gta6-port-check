@@ -222,7 +222,7 @@ function renderStatus(s){
 function renderLog(list){
   const box = $("log");
   box.replaceChildren();
-  [...list].sort((a,b) => Date.parse(b.time) - Date.parse(a.time)).forEach(e => {
+  list.map((e, i) => [e, i]).sort((a, b) => (Date.parse(b[0].time) - Date.parse(a[0].time)) || (b[1] - a[1])).forEach(([e]) => {
     const row = document.createElement("div"); row.className = "entry";
     const av = document.createElement("div"); av.className = "av"; av.textContent = String(e.step ?? "?");
     av.title = "Step " + (e.step ?? "?");
