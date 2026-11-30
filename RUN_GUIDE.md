@@ -31,8 +31,8 @@ Your main account is where you keep logins and code. The `Gaming` account only e
 We don't use the upstream prebuilt `victory.exe`, and we never use anything from Skidrow.
 
 1. Sign in to github.com (in your **main** account is fine for this step) and open the build run:
-   **BUILD_RUN_URL**
-2. Scroll to **Artifacts** at the bottom and click **ARTIFACT_NAME**. A `.zip` downloads.
+   <https://github.com/eldavier888/VIctory-NVIDIA/actions/runs/46349524546> (built from commit `e9151348`, which is the audited source `41adb551` plus only the build workflow file).
+2. Scroll to **Artifacts** at the bottom and click **victory-windows-e9151348b10cc82e4fd317554be5b2d209084d73** (direct link: <https://github.com/eldavier888/VIctory-NVIDIA/actions/runs/46349524546/artifacts/15345797360>). A `.zip` downloads.
 3. **Save a backup copy now.** GitHub deletes artifacts after 90 days. Copy the `.zip` to a USB stick or cloud folder.
 4. Unzip it. You get `victory.exe` and `SHA256.txt`.
 5. Check it's the exact file GitHub built. Open **PowerShell** (Start → type `PowerShell` → Enter), then paste
@@ -45,7 +45,7 @@ We don't use the upstream prebuilt `victory.exe`, and we never use anything from
    It must print exactly:
 
    ```
-   BUILD_SHA256
+   BD5C867370B3DE7B3A227F48EFFF3F51E5A1C12ECAD965AA1C6D5DC291C34B19
    ```
 
    If it prints anything else, **stop** and don't use that file.
@@ -60,9 +60,26 @@ We don't use the upstream prebuilt `victory.exe`, and we never use anything from
 | NVIDIA driver, recent | Yes | Install only from [nvidia.com/drivers](https://www.nvidia.com/Download/index.aspx) or the NVIDIA App. |
 | Hardware-accelerated GPU scheduling | Yes, for frame generation | Start → `Graphics settings` → **Hardware-accelerated GPU scheduling: On**, then restart. |
 | 32 GB of RAM or more, game on an SSD | Recommended by the project | Start → `About your PC` → Installed RAM. |
-| Microsoft Visual C++ runtime (x64) | VC_RUNTIME_LINE | VC_RUNTIME_CHECK |
+| Microsoft Visual C++ runtime (x64) | **Yes** (our build imports `VCRUNTIME140.dll`) | Start → `Installed apps` → search `Visual C++`: you need **Microsoft Visual C++ 2015-2022 Redistributable (x64)**, any recent version. If it's missing, see below. |
 | D3D12 Agility SDK (`D3D12Core.dll`) | **No.** Windows 10 only. | Skip it on Windows 11. |
 | AMD FidelityFX, MFG Unlocker | **No.** Not for an RTX 40. | Never turn on **MFG UNLOCKER** in the F1 menu. |
+
+### Microsoft Visual C++ runtime (only if it's missing)
+
+Most PCs with games already have it. If yours doesn't (the game says `VCRUNTIME140.dll was not found`):
+
+1. In your **main** (admin) account, download it only from Microsoft: <https://aka.ms/vs/17/release/vc_redist.x64.exe>.
+2. Before running it, check Microsoft signed it (PowerShell):
+
+   ```powershell
+   Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\VC_redist.x64.exe" | Format-List Status, SignerCertificate
+   ```
+
+   It must say **Status: Valid** and **CN=Microsoft Corporation**. Optional: on 2026-11-29 Microsoft's link pointed at
+   a file whose SHA-256 is `CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B` (it's in Microsoft's own
+   download address). Microsoft updates this file now and then, so a different hash with a valid Microsoft signature
+   is fine.
+3. Run it and click Install.
 
 ### NVIDIA DLSS and frame generation files
 
@@ -199,7 +216,7 @@ Paste `%LOCALAPPDATA%` into File Explorer's address bar (in the `Gaming` account
    window also prints its path on the `Log: ...` line at the start.
 2. The crash log: `%LOCALAPPDATA%\VIctory\data\7952987A\crashes.log`, plus, if there is one from that run, the newest
    `victory-<date>-<time>-<number>.crash.log` in `%LOCALAPPDATA%\VIctory\data\7952987A\temp\`.
-3. Say: GPU (RTX 4070 Ti), Windows 11, and the build: our GitHub Actions build from commit `BUILD_COMMIT`.
+3. Say: GPU (RTX 4070 Ti), Windows 11, and the build: our GitHub Actions build from commit `e9151348` (run 46349524546).
 
 Before sending, open the logs in Notepad and check they don't contain anything private. Common errors are answered in
 the project's [troubleshooting guide](https://github.com/eldavier888/VIctory-NVIDIA/blob/main/docs/troubleshooting.md).
