@@ -86,6 +86,7 @@ a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
    <span><span class="dot"></span><strong id="liveAge">Loading…</strong></span>
    <span>Working now: <strong id="current">…</strong></span>
    <span>Agent: <strong id="agent">…</strong></span>
+   <span>Features working: <strong id="featCount">…</strong></span>
   </div>
 
   <div class="verdicts">
@@ -140,6 +141,9 @@ a:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
   <div class="docs">
    <a class="doc" id="doc-safety" href="https://github.com/eldavier888/gta6-port-check/blob/main/SAFETY_REPORT.md">Safety report <span class="soon">coming soon</span></a>
    <a class="doc" id="doc-guide" href="https://github.com/eldavier888/gta6-port-check/blob/main/RUN_GUIDE.md">Run guide <span class="soon">coming soon</span></a>
+   <a class="doc" id="doc-features" href="https://github.com/eldavier888/gta6-port-check/blob/main/FEATURES.md">Feature checklist <span class="soon">coming soon</span></a>
+   <a class="doc" id="doc-tuning" href="https://github.com/eldavier888/gta6-port-check/blob/main/TUNING.md">Tuning notes <span class="soon">coming soon</span></a>
+   <a class="doc" id="doc-fixes" href="https://github.com/eldavier888/gta6-port-check/blob/main/FIXES.md">Fixes and builds <span class="soon">coming soon</span></a>
   </div>
  </div>
 </section>
@@ -268,9 +272,19 @@ async function tick(){
   }catch(_){
     failing = true;
   }
+  try{
+    const f = await getJSON("features.json");
+    const list = Array.isArray(f.features) ? f.features : [];
+    const na = list.filter(x => x.status === "N/A on my card").length;
+    const ok = list.filter(x => x.status === "Works" || String(x.status).startsWith("Fixed")).length;
+    $("featCount").textContent = ok + " of " + (list.length - na);
+  }catch(_){}
   renderLive();
   checkDoc("doc-safety","SAFETY_REPORT.md");
   checkDoc("doc-guide","RUN_GUIDE.md");
+  checkDoc("doc-features","FEATURES.md");
+  checkDoc("doc-tuning","TUNING.md");
+  checkDoc("doc-fixes","FIXES.md");
 }
 
 tick();
